@@ -10,6 +10,12 @@ def create_movie(title, genre, rating):
     }
     return movie_dict
 
+def add_to_watched(user_data, movie):
+    copy_user_data = user_data.copy()
+    copy_user_data["watched"].append(movie)
+
+    return copy_user_data
+
 
 # -----------------------------------------
 # ------------- WAVE 2 --------------------
