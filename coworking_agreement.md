@@ -37,5 +37,5 @@ We need to have a general understanding before deciding what we are doing. First
 
 
 ## Signatures
-Stephanie Lin Chen _______________
+Stephanie Lin Chen    Maya Zakharova
 Date: 9/22/25
