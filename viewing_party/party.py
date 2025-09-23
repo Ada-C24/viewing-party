@@ -11,26 +11,23 @@ def create_movie(title, genre, rating):
     return movie_dict
 
 def add_to_watched(user_data, movie):
-    copy_user_data = user_data.copy()
-    copy_user_data["watched"].append(movie)
+    user_data["watched"].append(movie)
 
-    return copy_user_data
+    return user_data
 
 def add_to_watchlist(user_data, movie):
-    copy_user_data = user_data.copy()
-    copy_user_data["watchlist"].append(movie)
+    user_data["watchlist"].append(movie)
 
-    return copy_user_data
+    return user_data
 
 def watch_movie(user_data, title):
-    copy_user_data = user_data.copy()
 
-    for i in range(len(copy_user_data["watchlist"])):
-        movie = copy_user_data["watchlist"][i]
+    for i in range(len(user_data["watchlist"])):
+        movie = user_data["watchlist"][i]
         if title == movie["title"]:
-            watched_movie = copy_user_data["watchlist"].pop(i)
-            copy_user_data["watched"].append(watched_movie)
-    return copy_user_data
+            watched_movie = user_data["watchlist"].pop(i)
+            user_data["watched"].append(watched_movie)
+    return user_data
 
 
 # ------------- WAVE 2 --------------------
@@ -39,12 +36,11 @@ def get_watched_avg_rating(user_data):
     if not user_data["watched"]:
         return 0.0
     
-    copy_user_data = user_data.copy()
     total_rating = 0.0
 
-    for movie in copy_user_data["watched"]:
+    for movie in user_data["watched"]:
         total_rating += movie["rating"]
-    average_rating = total_rating / len(copy_user_data["watched"])
+    average_rating = total_rating / len(user_data["watched"])
 
     return average_rating
 
@@ -53,12 +49,12 @@ def get_most_watched_genre(user_data):
     if not user_data["watched"]:
         return None
     
-    copy_user_data = user_data.copy()
+    
     popular_genres = {}
     most_popular = None
     max_count = 0
 
-    for movie in copy_user_data["watched"]:
+    for movie in user_data["watched"]:
         genre = movie["genre"]
         popular_genres[genre] = popular_genres.get(genre, 0) + 1
 
@@ -85,9 +81,9 @@ def get_friend_watched(user_data):
     '''
 
 
-    copy_user_data = user_data.copy()
+    
     friends_watched = {}
-    for friend in copy_user_data["friends"]:
+    for friend in user_data["friends"]:
         for movie in friend["watched"]:
             friends_watched[movie["title"]] = movie
     return friends_watched
@@ -101,10 +97,10 @@ def get_unique_watched(user_data):
     returns: list of movie dictionaries
 
     '''
-    copy_user_data = user_data.copy()
+    
     unique_watched = []
-    friends_watched = get_friend_watched(copy_user_data)
-    for movie in copy_user_data["watched"]:
+    friends_watched = get_friend_watched(user_data)
+    for movie in user_data["watched"]:
         if movie["title"] not in friends_watched:
             unique_watched.append(movie)
 
