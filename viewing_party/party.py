@@ -72,7 +72,7 @@ def get_most_watched_genre(user_data):
 # -----------------------------------------
 # ------------- WAVE 3 --------------------
 # -----------------------------------------
-def get_friend_watched(user_data):
+def get_friend_watched(user_data, subscription_filter=False):
     '''
     makes dictionary of movie dictionaries with no duplicates
     parameter: user_data(dictionary)
@@ -80,12 +80,14 @@ def get_friend_watched(user_data):
 
     '''
 
-
-    
     friends_watched = {}
     for friend in user_data["friends"]:
         for movie in friend["watched"]:
-            friends_watched[movie["title"]] = movie
+            if subscription_filter:
+                if movie["host"] in user_data["subscriptions"]:
+                    friends_watched[movie["title"]] = movie
+            else:
+                friends_watched[movie["title"]] = movie
     return friends_watched
 
 def get_unique_watched(user_data):
@@ -140,7 +142,13 @@ def get_available_recs(user_data):
     -find which movies friends have watched that user has not
     -check movie “host” is under user's “subscriptions”
     '''
-    pass
+    friends_watched = get_friend_watched(user_data, subscription_filter=True)
+    for movie in user_data["watched"]:
+        if movie["title"] in friends_watched:
+            friends_watched.pop(movie["title"])
+    
+    return list(friends_watched.values())
+    
 
 # -----------------------------------------
 # ------------- WAVE 5 --------------------
@@ -158,3 +166,5 @@ def get_new_rec_by_genre(user_data):
     '''
     pass
 
+def get_rec_from_favorites(user_data):
+    pass
