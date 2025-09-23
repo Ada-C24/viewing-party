@@ -79,6 +79,8 @@ def get_friend_watched(user_data, subscription_filter=False):
     returns = dictionary of movie dictionaries with 'movie title' as key
 
     '''
+    if not user_data["friends"]:
+        return {}
 
     friends_watched = {}
     for friend in user_data["friends"]:
