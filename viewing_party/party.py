@@ -32,33 +32,45 @@ def watch_movie(user_data, title):
             copy_user_data["watched"].append(watched_movie)
     return copy_user_data
 
-# -----------------------------------------
+
 # ------------- WAVE 2 --------------------
-# -----------------------------------------
+
 def get_watched_avg_rating(user_data):
-    '''
-    calculates average rating of all movies in 'watched' list
+    if not user_data["watched"]:
+        return 0.0
+    
+    copy_user_data = user_data.copy()
+    total_rating = 0.0
 
-    parameter: user_data(dictionary with "watched" list of movie dictionaries)
+    for movie in copy_user_data["watched"]:
+        total_rating += movie["rating"]
+    average_rating = total_rating / len(copy_user_data["watched"])
 
-    returns: average rating(float)
-
-    edge case: empty watch list returns 0.0
-    '''
-    pass
+    return average_rating
 
 
 def get_most_watched_genre(user_data):
-    '''
-    determines most frequently watched genre.
+    if not user_data["watched"]:
+        return None
+    
+    copy_user_data = user_data.copy()
+    popular_genres = {}
+    most_popular = None
+    max_count = 0
 
-    parameter: user_data(dictionary with “watched” list of movie dictionaries. Each movie dictionary has a key "genre".)
+    for movie in copy_user_data["watched"]:
+        genre = movie["genre"]
+        popular_genres[genre] = popular_genres.get(genre, 0) + 1
 
-    returns: genre that is most frequently watched (string)
-    edge case: empty watch list returns None
+    for genre, count in popular_genres.items():
+        if count > max_count:
+            most_popular = genre
+            max_count = count
+    
+    return most_popular
 
-    '''
-    pass
+
+
 
 
 # -----------------------------------------
