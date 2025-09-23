@@ -169,4 +169,23 @@ def get_new_rec_by_genre(user_data):
     pass
 
 def get_rec_from_favorites(user_data):
-    pass
+    '''
+    Determines list of recommended movies based on user's favorites.
+    - No friend has watched it
+    - In user's favorites
+
+
+    parameter: user_data(dictionary)
+    return: list of movies
+    '''
+    if not user_data["favorites"]:
+        return []
+    
+    fav_recs = []
+    friends_watched = get_friend_watched(user_data)
+
+    for movie in user_data["favorites"]:
+        if movie["title"] not in friends_watched:
+            fav_recs.append(movie)
+
+    return fav_recs
