@@ -76,8 +76,21 @@ def get_most_watched_genre(user_data):
 # -----------------------------------------
 # ------------- WAVE 3 --------------------
 # -----------------------------------------
+def get_friend_watched(user_data):
+    '''
+    makes dictionary of movie dictionaries with no duplicates
+    parameter: user_data(dictionary)
+    returns = dictionary of movie dictionaries with 'movie title' as key
+
+    '''
 
 
+    copy_user_data = user_data.copy()
+    friends_watched = {}
+    for friend in copy_user_data["friends"]:
+        for movie in friend["watched"]:
+            friends_watched[movie["title"]] = movie
+    return friends_watched
 
 def get_unique_watched(user_data):
     '''
@@ -87,15 +100,15 @@ def get_unique_watched(user_data):
     parameter: user_data(dictionary)
     returns: list of movie dictionaries
 
-    user_data = {
-    "watched":[ {movie_dict}],
-    "friends":[
-        {"watched":[{movie_dict}, {movie_dict}]},
-        {"watched":[{movie_dict}, {movie_dict}]}
-    ]
-    }
     '''
-    pass
+    copy_user_data = user_data.copy()
+    unique_watched = []
+    friends_watched = get_friend_watched(copy_user_data)
+    for movie in copy_user_data["watched"]:
+        if movie["title"] not in friends_watched:
+            unique_watched.append(movie)
+
+    return unique_watched
 
 def get_friends_unique_watched(user_data):
     '''
@@ -105,7 +118,13 @@ def get_friends_unique_watched(user_data):
     parameter: user_data(dictionary)
     returns: list of movie dictionaries
     '''
-    pass
+
+    friends_watched = get_friend_watched(user_data)
+    for movie in user_data["watched"]:
+        if movie["title"] in friends_watched:
+            friends_watched.pop(movie["title"])
+
+    return list(friends_watched.values())
 
 
 # -----------------------------------------
