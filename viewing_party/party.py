@@ -15,7 +15,8 @@ def create_movie(title, genre, rating):
     return movie
 
 def add_to_watched(user_data, movie):
-    # Adds the movie to the list value of the key watched
+
+    '''Adds the movie to the list value of the key watched.'''
 
     user_data["watched"].append(movie)
 
@@ -28,8 +29,6 @@ def add_to_watchlist(user_data, movie):
     return user_data
 
 def watch_movie(user_data, movie_title):
-    # Locate list index of movie in dictionary watchlist
-
     for movie in user_data["watchlist"]:
         if movie_title in movie["title"]:
             user_data["watched"].append(movie)
