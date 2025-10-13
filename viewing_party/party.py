@@ -6,13 +6,11 @@ def create_movie(title, genre, rating):
     if not title or not genre or not rating:
         return None
 
-    movie = {
+    return {
         "title": title,
         "genre": genre,
         "rating": rating
     }
-
-    return movie
 
 def add_to_watched(user_data, movie):
 
