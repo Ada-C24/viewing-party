@@ -14,27 +14,27 @@ def create_movie(title, genre, rating):
 
     return movie
 
-def add_to_watched(data_dict, movie):
+def add_to_watched(user_data, movie):
     #Adds the movie to the list value of the key watched
 
-    data_dict["watched"].append(movie)
+    user_data["watched"].append(movie)
 
-    return data_dict
+    return user_data
 
-def add_to_watchlist(data_dict, movie):
+def add_to_watchlist(user_data, movie):
 
-    data_dict["watchlist"].append(movie)
+    user_data["watchlist"].append(movie)
 
-    return data_dict
+    return user_data
 
-def watch_movie(data_dict, movie_title):
+def watch_movie(user_data, movie_title):
     # Locate list index of movie in dictionary watchlist
     #index = 0
-    for movie in data_dict["watchlist"]:
+    for movie in user_data["watchlist"]:
         if movie_title in movie["title"]:
-            data_dict["watched"].append(movie)
-            data_dict["watchlist"].remove(movie)
-    return data_dict
+            user_data["watched"].append(movie)
+            user_data["watchlist"].remove(movie)
+    return user_data
 
 # -----------------------------------------
 # ------------- WAVE 2 --------------------
