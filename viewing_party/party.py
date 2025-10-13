@@ -2,8 +2,8 @@
 
 def create_movie(title, genre, rating):
 
-    #Checks if any of the dictionary keys are None
-    if title == None or genre == None or rating == None:
+    # Checks if any of the dictionary keys are falsy
+    if not title or not genre or not rating:
         return None
 
     movie = {
@@ -15,7 +15,7 @@ def create_movie(title, genre, rating):
     return movie
 
 def add_to_watched(user_data, movie):
-    #Adds the movie to the list value of the key watched
+    # Adds the movie to the list value of the key watched
 
     user_data["watched"].append(movie)
 
@@ -29,7 +29,7 @@ def add_to_watchlist(user_data, movie):
 
 def watch_movie(user_data, movie_title):
     # Locate list index of movie in dictionary watchlist
-    #index = 0
+
     for movie in user_data["watchlist"]:
         if movie_title in movie["title"]:
             user_data["watched"].append(movie)
