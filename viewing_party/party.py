@@ -1,23 +1,167 @@
 # ------------- WAVE 1 --------------------
 
 def create_movie(title, genre, rating):
-    pass
+
+    # Checks if any of the dictionary keys are falsy
+    if not title or not genre or not rating:
+        return None
+
+    return {
+        "title": title,
+        "genre": genre,
+        "rating": rating
+    }
+
+def add_to_watched(user_data, movie):
+
+    '''Adds the movie to the list value of the key watched.'''
+
+    user_data["watched"].append(movie)
+
+    return user_data
+
+def add_to_watchlist(user_data, movie):
+
+    user_data["watchlist"].append(movie)
+
+    return user_data
+
+def watch_movie(user_data, movie_title):
+    for movie in user_data["watchlist"]:
+        if movie_title in movie["title"]:
+            user_data["watched"].append(movie)
+            user_data["watchlist"].remove(movie)
+    return user_data
 
 # -----------------------------------------
 # ------------- WAVE 2 --------------------
 # -----------------------------------------
 
+def get_watched_avg_rating(user_data):
+    watched = user_data["watched"]
+    total_ratings = 0.0
+    
+    if not watched:
+        return 0.0
+    for movie in watched:
+        total_ratings += movie["rating"]
+    avg_rating = total_ratings/len(watched)
+    return avg_rating
+        
+def get_most_watched_genre(user_data):
+    
+    watched = user_data["watched"]
+    most_watched_genre = None
+    highest_count = 0
+    genre_count = {}
+    
+    
+    if not watched:
+        return None
+    
+    for movie in watched:
+        genre = movie['genre']
+        genre_count[genre] = genre_count.get(genre,0) + 1
+        
+    for genre, count in genre_count.items():
+        if count > highest_count:
+            highest_count = count
+            most_watched_genre = genre
+ 
+    return most_watched_genre
+    
+    
 
 # -----------------------------------------
 # ------------- WAVE 3 --------------------
 # -----------------------------------------
 
+def get_unique_watched(user_data):
+    
+    user_watched = user_data.get("watched")
+    friends = user_data.get("friends")
+    
+    #set comprehension to avoid duplicates-- if not it kept failing the test
+    friends_watched = {
+        movie["title"] 
+        for friend in friends 
+        for movie in friend.get("watched")
+        }
+    
+    unique_movies = [
+        movie
+        for movie in user_watched 
+        if movie["title"] not in friends_watched
+        ]
+    
+    return unique_movies
+
+
+
+def get_friends_unique_watched(user_data):
+    user_watched = {movie["title"] for movie in user_data.get("watched")}
+    friends = user_data.get("friends")
+
+    friends_watched = []
+    for friend in friends:
+        for movie in friend.get("watched"):
+            if (
+                movie["title"] not in user_watched 
+                and movie not in friends_watched
+                ):
+                
+                friends_watched.append(movie)
+
+    return friends_watched
+    
+
         
 # -----------------------------------------
 # ------------- WAVE 4 --------------------
 # -----------------------------------------
+def get_available_recs(user_data):
+    friends_watched = get_friends_unique_watched(user_data)
+    recommendations = []
 
+    for movie in friends_watched:
+        if movie['host'] in user_data['subscriptions']:
+            recommendations.append(movie)
+    return recommendations
 # -----------------------------------------
 # ------------- WAVE 5 --------------------
 # -----------------------------------------
+def get_new_rec_by_genre(user_data):
+    most_watched_genre = get_most_watched_genre(user_data)
+    friends_movies = get_friends_unique_watched(user_data)
+    
+    movie_recs = [
+        movie 
+        for movie in friends_movies 
+        if movie['genre'] == most_watched_genre 
+        ]
 
+    return movie_recs
+    
+
+def get_rec_from_favorites(user_data):
+    favorite_movies = user_data.get("favorites")
+    friends = user_data.get("friends")
+    
+    friends_watched = {
+        movie['title']
+        for friend in friends 
+        for movie in friend.get("watched")
+        }
+    
+    movie_recs = [
+        movie 
+        for movie in favorite_movies 
+        if movie['title'] not in friends_watched
+        ]
+    
+    return movie_recs
+
+
+    
+    
+    
